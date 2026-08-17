@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winkler Clinic — Odontologia, Harmonização Orofacial e Saúde Integrativa</title>
+<meta name="description" content="Odontologia, Harmonização Orofacial, Estética Regenerativa, Saúde Integrativa e Educação. Cuidado completo que une ciência, tecnologia e naturalidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown:#7B5C4B;
+    --gold:#B99257;
+    --gold-light:#D9BC8B;
+    --cream:#F7F5F2;
+    --cream-2:#EFE9E1;
+    --ink:#3A3129;
+    --white:#FFFFFF;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  [id]{scroll-margin-top:90px;}
+  body{
+    font-family:'Jost',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    font-weight:300;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    line-height:1.15;
+    color:var(--brown);
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.72rem;
+    color:var(--gold);
+    font-weight:500;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:15px 30px;
+    font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+    border:1px solid transparent;
+    cursor:pointer;transition:.25s;
+    white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold);color:#fff;}
+  .btn-gold:hover{background:var(--brown);}
+  .btn-outline{border-color:var(--brown);color:var(--brown);}
+  .btn-outline:hover{background:var(--brown);color:#fff;}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--cream-2);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;max-width:1200px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo img{height:42px;width:auto;}
+  .nav-links{display:flex;gap:30px;align-items:center;}
+  .nav-links a{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{display:flex;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:24px;height:1.5px;background:var(--brown);}
+
+  @media(max-width:960px){
+    .nav-links{
+      position:fixed;top:74px;left:0;right:0;
+      background:var(--white);
+      flex-direction:column;
+      padding:20px 32px 30px;
+      gap:18px;
+      border-bottom:1px solid var(--cream-2);
+      transform:translateY(-130%);
+      transition:transform .3s;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .nav-cta{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(180deg,var(--cream) 0%,#fff 100%);
+    padding:80px 0 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
+  .hero h1{font-size:clamp(2.1rem,3.6vw,3.1rem);margin-bottom:22px;}
+  .hero p{max-width:460px;color:#6b5f52;margin-bottom:34px;font-size:1.02rem;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-visual{
+    aspect-ratio:4/5;
+    border-radius:var(--radius);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(185,146,87,.18), transparent 60%),
+      linear-gradient(160deg,#EFE6D8 0%,#F7F5F2 55%,#fff 100%);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    border:1px solid var(--cream-2);
+  }
+  .hero-visual .monogram{width:46%;opacity:.9;}
+  .hero-visual::after{
+    content:"foto da Dra. aqui";
+    position:absolute;bottom:18px;right:18px;
+    font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;
+    color:#b3a596;background:#fff;padding:6px 10px;border:1px dashed #d8cdbd;
+  }
+
+  /* SECTION HEADS */
+  .section{padding:90px 0;}
+  .section.tight{padding:70px 0;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 50px;}
+  .section-head h2{font-size:clamp(1.7rem,2.6vw,2.3rem);margin-top:8px;}
+  .section-head p{color:#6b5f52;margin-top:12px;}
+  .bg-cream{background:var(--cream);}
+
+  /* CARE CARDS */
+  .care-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--cream-2);border:1px solid var(--cream-2);}
+  .care-card{background:#fff;padding:32px 22px;transition:.25s;}
+  .care-card:hover{background:var(--cream);}
+  .care-icon{width:38px;height:38px;margin-bottom:20px;color:var(--gold);}
+  .care-card h3{font-size:1.15rem;margin-bottom:8px;}
+  .care-card p{font-size:.86rem;color:#6b5f52;margin-bottom:14px;}
+  .care-card .go{font-size:.78rem;color:var(--gold);letter-spacing:.05em;}
+  @media(max-width:960px){.care-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.care-grid{grid-template-columns:1fr;}}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .about-grid h2{font-size:clamp(1.7rem,2.6vw,2.3rem);margin-bottom:22px;}
+  .about-grid p{color:#6b5f52;margin-bottom:16px;font-size:.98rem;}
+  .about-visual{
+    aspect-ratio:4/3;
+    background:linear-gradient(150deg,#F7F5F2,#EFE6D8);
+    border:1px solid var(--cream-2);
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .about-visual img{width:34%;opacity:.85;}
+  .about-visual::after{
+    content:"foto da recepção/clínica aqui";
+    position:absolute;bottom:16px;right:16px;
+    font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;
+    color:#b3a596;background:#fff;padding:6px 10px;border:1px dashed #d8cdbd;
+  }
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}.about-grid .order-2{order:-1;}}
+
+  /* PILLARS */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center;}
+  .pillar-icon{width:34px;height:34px;margin:0 auto 18px;color:var(--gold);}
+  .pillars h3{font-size:1.1rem;margin-bottom:8px;}
+  .pillars p{font-size:.85rem;color:#6b5f52;}
+  @media(max-width:860px){.pillars{grid-template-columns:1fr 1fr;row-gap:40px;}}
+
+  /* SERVICE FEATURE (foto real) */
+  .service-feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;}
+  .service-feature img{border:1px solid var(--cream-2);}
+  .service-feature ul{margin-top:18px;}
+  .service-feature li{
+    list-style:none;padding:10px 0 10px 22px;position:relative;
+    border-bottom:1px solid var(--cream-2);color:#6b5f52;font-size:.95rem;
+  }
+  .service-feature li::before{content:"—";position:absolute;left:0;color:var(--gold);}
+  @media(max-width:860px){.service-feature{grid-template-columns:1fr;}}
+
+  /* TAGS (tecnologias) */
+  .tag-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+  .tag{
+    border:1px solid var(--gold-light);color:var(--brown);
+    padding:12px 22px;font-size:.9rem;letter-spacing:.02em;
+    background:#fff;
+  }
+
+  /* EDUCAÇÃO */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  .edu-card{background:var(--cream);padding:40px;border-top:2px solid var(--gold);}
+  .edu-card h3{font-size:1.35rem;margin-bottom:18px;}
+  .edu-card ul{padding-left:0;}
+  .edu-card li{list-style:none;padding:8px 0 8px 20px;position:relative;font-size:.93rem;color:#6b5f52;}
+  .edu-card li::before{content:"•";color:var(--gold);position:absolute;left:0;}
+  @media(max-width:860px){.edu-grid{grid-template-columns:1fr;}}
+
+  /* EQUIPE */
+  .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .team-card{border:1px solid var(--cream-2);padding:36px;background:#fff;}
+  .team-avatar{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(150deg,var(--gold-light),var(--gold));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:20px;
+  }
+  .team-card h3{font-size:1.3rem;}
+  .team-card .role{font-size:.78rem;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin:6px 0 16px;}
+  .team-card p{font-size:.88rem;color:#6b5f52;white-space:pre-line;}
+  @media(max-width:860px){.team-grid{grid-template-columns:1fr;}}
+
+  /* CTA STRIP */
+  .cta-strip{
+    background:var(--brown);color:#fff;
+    padding:60px 0;
+  }
+  .cta-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+  .cta-strip h2{color:#fff;font-size:clamp(1.5rem,2.4vw,2rem);}
+  .cta-strip p{color:#e7ddd0;margin-top:8px;}
+  .cta-strip .btn-outline{border-color:#fff;color:#fff;}
+  .cta-strip .btn-outline:hover{background:#fff;color:var(--brown);}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#cfc4b6;padding:64px 0 24px;font-size:.88rem;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;}
+  .footer-grid h4{color:#fff;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;font-weight:500;}
+  .footer-grid p, .footer-grid a{color:#cfc4b6;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid li{margin-bottom:9px;}
+  .footer-grid li a:hover{color:var(--gold-light);}
+  .footer-logo{height:34px;margin-bottom:16px;filter:brightness(0) invert(1) opacity(.9);}
+  .footer-bottom{
+    margin-top:50px;padding-top:24px;border-top:1px solid #4a423a;
+    text-align:center;font-size:.78rem;color:#8a8074;
+  }
+  @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;row-gap:36px;}}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{
+    position:fixed;bottom:26px;right:26px;z-index:200;
+    width:58px;height:58px;border-radius:50%;
+    background:var(--gold);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.22);
+  }
+  .wa-float svg{width:28px;height:28px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#home" class="logo">
+      <img src="logo.png" alt="Winkler Clinic">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#clinica">A Clínica</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#educacao">Educação</a>
+      <a href="#profissionais">Profissionais</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-gold" href="https://wa.me/5521967792211" target="_blank" rel="noopener">Agendar Avaliação</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Winkler Clinic</p>
+      <h1>Odontologia, Harmonização Orofacial, Estética Regenerativa, Saúde Integrativa e Educação.</h1>
+      <p>Um cuidado completo que une ciência, tecnologia e naturalidade para transformar vidas.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://wa.me/5521967792211" target="_blank" rel="noopener">Agendar Avaliação</a>
+        <a class="btn btn-outline" href="https://wa.me/5521967792211" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="monogram" src="logo.png" alt="Winkler Clinic">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cuidado">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Comece por aqui</p>
+      <h2>Como podemos cuidar de você hoje?</h2>
+      <p>Escolha o seu objetivo e descubra como podemos te ajudar.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="care-grid">
+      <div class="care-card">
+        <svg class="care-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+        <h3>Harmonização Facial</h3>
+        <p>Equilíbrio, proporção e naturalidade para realçar sua melhor versão.</p>
+        <a class="go" href="#harmonizacao">Saiba mais →</a>
+      </div>
+      <div class="care-card">
+        <svg class="care-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3c3 0 5 2.2 5 5.5 0 3.7-2 6-2.6 9.2-.2 1.3-1.2 2.3-2.4 2.3s-2.2-1-2.4-2.3C9 14.5 7 12.2 7 8.5 7 5.2 9 3 12 3Z"/></svg>
+        <h3>Odontologia</h3>
+        <p>Odontologia estética e reabilitação oral para um sorriso saudável e lindo.</p>
+        <a class="go" href="#odontologia">Saiba mais →</a>
+      </div>
+      <div class="care-card">
+        <svg class="care-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <h3>Rejuvenescimento</h3>
+        <p>Tratamentos avançados para prevenção e gerenciamento do envelhecimento.</p>
+        <a class="go" href="#rejuvenescimento">Saiba mais →</a>
+      </div>
+      <div class="care-card">
+        <svg class="care-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.4 5 6 5c2 0 3.4 1.1 4 2.4C10.6 6.1 12 5 14 5c3.6 0 5.3 3.4 3.5 7-2.5 4.4-9.5 9-9.5 9Z" fill="currentColor" stroke="none" opacity=".15"/><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.4 5 6 5c2 0 3.4 1.1 4 2.4C10.6 6.1 12 5 14 5c3.6 0 5.3 3.4 3.5 7-2.5 4.4-9.5 9-9.5 9Z"/></svg>
+        <h3>Cuidar da Minha Saúde</h3>
+        <p>Saúde integrativa para mais energia, bem-estar e qualidade de vida.</p>
+        <a class="go" href="#saude-integrativa">Saiba mais →</a>
+      </div>
+      <div class="care-card">
+        <svg class="care-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 6l9-3 9 3-9 3-9-3Z"/><path d="M6 8v6c0 1.7 2.7 3 6 3s6-1.3 6-3V8"/></svg>
+        <h3>Sou Profissional e Quero me Especializar</h3>
+        <p>Especializações, cursos livres e mentorias para elevar a sua carreira.</p>
+        <a class="go" href="#educacao">Saiba mais →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream" id="clinica">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">Sobre a Winkler Clinic</p>
+      <h2>Ciência, tecnologia e naturalidade em um só cuidado.</h2>
+      <p>Na Winkler Clinic, acreditamos que beleza, saúde e conhecimento caminham juntos. Unimos Odontologia, Harmonização Orofacial, Estética Regenerativa, Saúde Integrativa e Educação em uma abordagem completa e personalizada.</p>
+      <p>Buscamos compreender cada paciente de forma individual, integrando ciência, tecnologia e sensibilidade estética para promover resultados naturais, seguros e alinhados à sua essência.</p>
+      <p>Além do atendimento clínico, a Winkler Clinic atua na formação de profissionais da saúde por meio de Cursos de Especialização em Harmonização Orofacial, Implantodontia, cursos livres e mentorias, compartilhando conhecimento científico e prática clínica para o desenvolvimento de especialistas de alto nível.</p>
+      <a class="btn btn-gold" href="#profissionais">Conheça Nossa Equipe</a>
+    </div>
+    <div class="about-visual order-2">
+      <img src="logo.png" alt="Winkler Clinic">
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>Missão</h3>
+        <p style="color:#6b5f52;font-size:.95rem;">Nossa missão é oferecer uma experiência de cuidado integrado e de alta performance, unindo saúde, odontologia e harmonização para preservar a sua identidade e realçar a sua beleza natural com máxima sofisticação.</p>
+      </div>
+      <div class="edu-card">
+        <h3>Visão</h3>
+        <p style="color:#6b5f52;font-size:.95rem;">Liderar o futuro do cuidado integrado como um centro de referência em tecnologia, naturalidade e bem-estar, transformando vidas e sorrisos na prática clínica e multiplicando esse conhecimento para capacitar alunos e profissionais de excelência.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Nossos pilares</p>
+      <h2>O Jeito Winkler de Cuidar</h2>
+    </div>
+    <div class="pillars">
+      <div>
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2a7 7 0 0 0-7 7c0 3 2 4.5 2 7h10c0-2.5 2-4 2-7a7 7 0 0 0-7-7Z"/><path d="M9 21h6"/></svg>
+        <h3>Abordagem Integrativa</h3>
+        <p>Cuidado completo que une diferentes áreas da saúde para resultados mais naturais e duradouros.</p>
+      </div>
+      <div>
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.4 5 6 5c2 0 3.4 1.1 4 2.4C10.6 6.1 12 5 14 5c3.6 0 5.3 3.4 3.5 7-2.5 4.4-9.5 9-9.5 9Z"/></svg>
+        <h3>Estética Natural e Sofisticada</h3>
+        <p>Valorizamos sua individualidade e promovemos harmonia preservando sua essência.</p>
+      </div>
+      <div>
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <h3>Tecnologia e Excelência Clínica</h3>
+        <p>Equipamentos de última geração e técnicas avançadas para máxima segurança e precisão.</p>
+      </div>
+      <div>
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>
+        <h3>Experiência Premium</h3>
+        <p>Ambiente acolhedor, atendimento humanizado e acompanhamento em todas as etapas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream" id="especialidades">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Especialidades</p>
+      <h2>Cuidado clínico completo</h2>
+    </div>
+
+    <div class="service-feature anchor-target" id="harmonizacao" style="margin-bottom:80px;">
+      <div class="about-visual" style="aspect-ratio:4/3;">
+        <img src="logo.png" alt="Winkler Clinic" style="width:32%;opacity:.85;">
+      </div>
+      <div>
+        <p class="eyebrow">Harmonização Facial</p>
+        <h3 class="serif" style="font-size:1.8rem;margin:8px 0 6px;">Equilíbrio, proporção e naturalidade</h3>
+        <p style="color:#6b5f52;font-size:.95rem;margin-bottom:18px;">Unimos ciência e sensibilidade estética para preservar a sua identidade e realçar sua beleza natural, com máxima sofisticação — sempre com naturalidade acima de tudo.</p>
+        <a class="btn btn-outline" href="#profissionais">Conheça a Equipe</a>
+      </div>
+    </div>
+
+    <div class="service-feature anchor-target" id="odontologia" style="margin-bottom:80px;">
+      <div class="about-visual" style="aspect-ratio:4/3;">
+        <img src="logo.png" alt="Winkler Clinic" style="width:32%;opacity:.85;">
+      </div>
+      <div>
+        <p class="eyebrow">Odontologia</p>
+        <h3 class="serif" style="font-size:1.8rem;margin:8px 0 6px;">Sorriso saudável e harmônico</h3>
+        <p style="color:#6b5f52;font-size:.95rem;margin-bottom:18px;">Odontologia estética e reabilitação oral conduzidas por especialistas em Implantodontia e Cirurgia Bucomaxilofacial, unindo técnica e cuidado humanizado.</p>
+        <a class="btn btn-outline" href="#profissionais">Conheça a Equipe</a>
+      </div>
+    </div>
+
+    <div class="service-feature anchor-target" id="rejuvenescimento" style="margin-bottom:80px;">
+      <div class="about-visual" style="aspect-ratio:4/3;">
+        <img src="logo.png" alt="Winkler Clinic" style="width:32%;opacity:.85;">
+      </div>
+      <div>
+        <p class="eyebrow">Rejuvenescimento</p>
+        <h3 class="serif" style="font-size:1.8rem;margin:8px 0 6px;">Prevenção e gerenciamento do envelhecimento</h3>
+        <p style="color:#6b5f52;font-size:.95rem;margin-bottom:18px;">Tratamentos avançados com equipamentos de última geração — do ultrassom microfocado ao endolaser — para resultados seguros e precisos.</p>
+        <a class="btn btn-outline" href="#tecnologias">Conheça as Tecnologias</a>
+      </div>
+    </div>
+
+    <div class="service-feature anchor-target" id="saude-integrativa">
+      <img src="https://okvkszwzivjsqagisltm.supabase.co/storage/v1/object/public/uploads/145c955b-5373-47cd-bdae-0d6f5b47a696/1785545716762_v5f4jsu55.png" alt="Nutrologia — Winkler Clinic">
+      <div>
+        <p class="eyebrow">Saúde Integrativa · Nutrologia</p>
+        <h3 class="serif" style="font-size:1.8rem;margin:8px 0 6px;">Saúde e estética integrada</h3>
+        <ul>
+          <li>Nutrologia clínica</li>
+          <li>Emagrecimento e composição corporal</li>
+          <li>Performance e longevidade</li>
+          <li>Saúde da mulher</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tecnologias">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Tecnologias</p>
+      <h2>Equipamentos de última geração</h2>
+    </div>
+    <div class="tag-grid">
+      <span class="tag">Ultrassom Micro e Macrofocado</span>
+      <span class="tag">Radiofrequência Microagulhada</span>
+      <span class="tag">Endolaser / Endolift</span>
+      <span class="tag">Lasers Lavieen / Thulium e CO2 Fracionado</span>
+      <span class="tag">Jato / Eletrocautério de Plasma e Argoplasma</span>
+      <span class="tag">Emissão de Campo Eletromagnético (Ex: Emface)</span>
+      <span class="tag">Luz Intensa Pulsada (LIP / BBL)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream" id="educacao">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Educação</p>
+      <h2>Formação de profissionais de excelência</h2>
+      <p>Centro de educação desde 2016, com cursos de especialização, cursos livres e mentorias.</p>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>Mentorias em Harmonização Orofacial</h3>
+        <ul>
+          <li>Preenchimento Labial</li>
+          <li>Preenchimento Básico ao Avançado</li>
+          <li>Perfiloplastia</li>
+          <li>Lipo de Papada 3D</li>
+          <li>Toxina Botulínica</li>
+          <li>Gerenciamento de Envelhecimento + Microagulhamento</li>
+          <li>Peelings</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <h3>Mentorias em Odontologia</h3>
+        <ul>
+          <li>Cirurgias Odontológicas Ambulatoriais</li>
+          <li>Anestesiologia</li>
+          <li>Suturas</li>
+          <li>Implantodontia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="profissionais">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Profissionais</p>
+      <h2>Quem cuida de você</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">MR</div>
+        <h3>Dr. Marcus Heleno Ribeiro</h3>
+        <p class="role">CRO RJ 27179</p>
+        <p>Doutorando e Mestre em Odontologia. Especialista em Cirurgia e Traumatologia Bucomaxilofacial, Implantodontia e Harmonização Facial.
+
+Professor de Odontologia e Cirurgia Oral da Universidade Iguaçu desde 2005. Membro e Diretor da Academia de Odontologia do Estado do Rio de Janeiro. Membro da Câmara Técnica de Implantodontia do Conselho Regional de Odontologia. Coordenador de Especialização em Harmonização Orofacial — UNIG.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">CW</div>
+        <h3>Dra. Caroline Winkler</h3>
+        <p class="role">CRO RJ 43630</p>
+        <p>Mestre em Odontologia. Especialista em Harmonização Facial e Ortodontia.
+
+Professora e Coordenadora Adjunta da Especialização em HOF da Universidade Iguaçu. MBA em Cosmetologia.</p>
+      </div>
+    </div>
+    <p style="text-align:center;color:#6b5f52;margin-top:30px;font-size:.92rem;">Contamos também com profissionais parceiros de diversas áreas da saúde para um cuidado integrativo.</p>
+  </div>
+</section>
+
+<section class="section bg-cream" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Depoimentos</p>
+      <h2>O que nossos pacientes dizem</h2>
+      <p>Em breve, os relatos de quem já viveu a experiência Winkler Clinic.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contato-form">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">Contato</p>
+      <h2>Fale com a Winkler Clinic</h2>
+      <p>Prefere ser chamada de volta? Deixe seus dados que respondemos por e-mail ou WhatsApp.</p>
+      <form action="https://formsubmit.co/winklerclinic1@gmail.com" method="POST" style="margin-top:10px;">
+        <input type="hidden" name="_subject" value="Novo contato pelo site — Winkler Clinic">
+        <input type="hidden" name="_captcha" value="false">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <input type="text" name="Nome" placeholder="Nome" required style="padding:14px;border:1px solid var(--cream-2);font-family:inherit;font-size:.92rem;">
+          <input type="tel" name="Telefone/WhatsApp" placeholder="Telefone / WhatsApp" required style="padding:14px;border:1px solid var(--cream-2);font-family:inherit;font-size:.92rem;">
+          <input type="email" name="E-mail" placeholder="E-mail" style="padding:14px;border:1px solid var(--cream-2);font-family:inherit;font-size:.92rem;">
+          <textarea name="Mensagem" placeholder="Mensagem" rows="4" style="padding:14px;border:1px solid var(--cream-2);font-family:inherit;font-size:.92rem;resize:vertical;"></textarea>
+          <button type="submit" class="btn btn-gold" style="border:none;align-self:flex-start;">Enviar mensagem</button>
+        </div>
+      </form>
+    </div>
+    <div class="about-visual order-2">
+      <img src="logo.png" alt="Winkler Clinic">
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="wrap">
+    <div>
+      <h2>Sua melhor versão começa aqui.</h2>
+      <p>Agende sua avaliação e descubra o cuidado completo que você merece.</p>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a class="btn btn-gold" href="https://wa.me/5521967792211" target="_blank" rel="noopener">Agendar Avaliação</a>
+      <a class="btn btn-outline" href="https://wa.me/5521967792211" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src="logo.png" alt="Winkler Clinic">
+      <p>Excelência em Odontologia, Harmonização Orofacial, Estética Regenerativa, Saúde Integrativa e Educação.</p>
+    </div>
+    <div>
+      <h4>Links Rápidos</h4>
+      <ul>
+        <li><a href="#clinica">A Clínica</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#tecnologias">Tecnologias</a></li>
+        <li><a href="#educacao">Educação</a></li>
+        <li><a href="#profissionais">Profissionais</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="tel:+552124241094">(21) 2424-1094</a></li>
+        <li><a href="https://wa.me/5521967792211" target="_blank" rel="noopener">WhatsApp: (21) 96779-2211</a></li>
+        <li><a href="mailto:winklerclinic1@gmail.com">winklerclinic1@gmail.com</a></li>
+        <li><a href="https://instagram.com/winkler.clinic" target="_blank" rel="noopener">@winkler.clinic</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Endereço</h4>
+      <p>Av. Alm. Júlio de Sá Bierrenbach, 65 — Bloco 5, Loja A<br>Barra Olímpica — RJ<br>22775-028</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Winkler Clinic. Todos os direitos reservados.
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5521967792211" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.1c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.7-4.1-4.85-4.29-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.38.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.21.72-.84.91-1.13.19-.29.38-.24.64-.15.26.1 1.66.78 1.94.93.29.14.48.22.55.34.07.13.07.72-.17 1.4Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('burger').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('navLinks').classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>
